@@ -8,5 +8,11 @@ import (
 
 // Removes the leading 0x/0X part of a hexadecimal string representation
 func TrimHexa(s string) string {
-	return strings.TrimPrefix(strings.TrimPrefix(s, "0x"), "0X")
+	if after, ok := strings.CutPrefix(s, "0x"); ok {
+		return after
+	}
+	if after, ok := strings.CutPrefix(s, "0X"); ok {
+		return after
+	}
+	return s
 }
